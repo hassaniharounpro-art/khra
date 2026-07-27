@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * TODO: confirm Tempting font license/file with owner
+ * As noted in brand guidelines [TO CONFIRM], "Tempting" isn't a standard distributed web font family under that exact name.
+ * We set up the font-family definition with a high-end serif/display fallback stack.
+ */
+@font-face {
+  font-family: 'Tempting';
+  src: local('Tempting'), local('Playfair Display'), url('https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvXDXbtM.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --bg-color: #FFFFFF;
+    --text-color: #032185;
+    --accent-color: #FFCC00;
+  }
+
+  .dark {
+    --bg-color: #032185;
+    --text-color: #FFFFFF;
+    --accent-color: #FFCC00;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Cursor (Desktops only, disabled on touch devices) */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease-out, opacity 0.2s ease-in-out;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.hovering {
+  transform: translate(-50%, -50%) scale(2.2);
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Restrained animations */
+.fade-up-element {
+  will-change: opacity, transform;
+}
+
+/* View Transition API: Top-to-Bottom theme wipe animation (skiper26) */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: top-down-wipe 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+@keyframes top-down-wipe {
+  from {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  }
+  to {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
